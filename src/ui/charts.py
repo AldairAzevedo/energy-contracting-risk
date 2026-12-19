@@ -125,7 +125,7 @@ def plot_distributor_costs(results: AnalysisResults, path: Path) -> Path:
 
 def plot_ordered_by_strategy(results: AnalysisResults, path: Path) -> Path:
     """Custos em ordem crescente, um painel por estratégia, com VaR e CVaR."""
-    figure, panels = plt.subplots(3, 1, figsize=(6.6, 7.6), sharex=True, sharey=True)
+    figure, panels = plt.subplots(3, 1, figsize=(6.6, 5.5), sharex=True, sharey=True)
     for axes, color, (name, risk) in zip(panels, STRATEGY_COLORS, results.risk.items()):
         ordered = np.sort(risk.distributor_costs) / MILLION
         tail = tail_size(ordered.size, results.config.tail_probability)
@@ -136,6 +136,7 @@ def plot_ordered_by_strategy(results: AnalysisResults, path: Path) -> Path:
         summary = risk.distributor_risk
         _mark_level(axes, "VaR 5%", summary.value_at_risk / MILLION, "--", "top")
         _mark_level(axes, "CVaR 5%", summary.conditional_value_at_risk / MILLION, "-", "bottom")
+        axes.margins(y=0.15)
         axes.set_title(name, fontsize=10, loc="left")
         axes.set_xlim(0, ordered.size + 1)
         axes.yaxis.set_major_formatter(_axis_number(0))
@@ -147,10 +148,17 @@ def plot_ordered_by_strategy(results: AnalysisResults, path: Path) -> Path:
 
 def _mark_level(axes: Axes, label: str, level: float, style: str, alignment: str) -> None:
     axes.axhline(level, color=_INK, linewidth=1.2, linestyle=style)
-    offset = {"top": -0.25, "bottom": 0.25}[alignment]
+    offset = {"top": -4, "bottom": 4}[alignment]
     text = f"{label}: R$ {number(level)} milhões"
-    halo = {"facecolor": "white", "edgecolor": "none", "pad": 0.8}
-    axes.text(2, level + offset, text, color=_INK, va=alignment, fontsize=8.5, bbox=halo)
+    axes.annotate(
+        text,
+        (2, level),
+        xytext=(0, offset),
+        textcoords="offset points",
+        color=_INK,
+        va=alignment,
+        fontsize=8.5,
+    )
 
 
 def plot_ordered_comparison(results: AnalysisResults, path: Path) -> Path:

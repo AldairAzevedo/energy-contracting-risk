@@ -245,7 +245,8 @@ def _consumer_tables(builder: ReportBuilder, results: AnalysisResults) -> None:
         f"{_gap(first, _E2)} milhões em relação à Estratégia 2. No Cenário 2, é de R$ "
         f"{_gap(second, _E2)} milhões sobre a Estratégia 2 e de R$ {_gap(second, _E3)} milhões "
         "sobre a Estratégia 3. A vantagem vem do Ano 5, quando o Mix da Estratégia 1 é o menor. "
-        "Entre os Anos 2 e 4, ela é a opção mais cara para o consumidor."
+        "Entre os Anos 2 e 4, ela é a opção mais cara para o consumidor nos dois cenários. No "
+        "Cenário 1, isso já acontece no Ano 1."
     )
 
 
@@ -359,15 +360,15 @@ def _simulation_section(
         first_width_cm=6.4,
         note="Variância populacional, com os 100 cenários equiprováveis.",
     )
+    builder.paragraph(
+        "Na Figura 4, a área sombreada marca os cinco piores cenários. A Figura 5 sobrepõe as três "
+        "curvas, e o marcador sobre cada uma indica o VaR da estratégia."
+    )
     builder.figure(
         "Custos não repassados em ordem crescente, com VaR e CVaR de 5%",
         charts["ordered"],
         "Três painéis com os 100 custos ordenados de cada estratégia e as linhas de VaR e CVaR",
         width_cm=15.0,
-    )
-    builder.paragraph(
-        "Na Figura 4, a área sombreada marca os cinco piores cenários. A Figura 5 sobrepõe as três "
-        "curvas, e o marcador sobre cada uma indica o VaR da estratégia."
     )
     builder.figure(
         "Comparação das curvas de custo ordenado",
@@ -520,8 +521,11 @@ def _simulation_analysis(builder: ReportBuilder, results: AnalysisResults) -> No
 
 
 def _conclusion(builder: ReportBuilder, results: AnalysisResults) -> None:
-    builder.heading("5 CONCLUSÃO", new_page=True)
-    builder.paragraph("A Tabela 12 reúne a melhor estratégia em cada item.")
+    builder.heading("5 CONCLUSÃO")
+    builder.paragraph(
+        "A Tabela 12 reúne a melhor estratégia em cada item. Nenhuma é a melhor para os dois lados "
+        "nos três itens."
+    )
     builder.table(
         "Melhor estratégia por item e por interessado",
         ["Item", "Distribuidora", "Consumidores"],
@@ -533,26 +537,24 @@ def _conclusion(builder: ReportBuilder, results: AnalysisResults) -> None:
             ["3. VaR e CVaR", _E2, _E1],
         ],
         first_width_cm=5.0,
-        note="No Item 3, a coluna dos consumidores usa o pagamento esperado e o dos piores casos.",
+        note="Consumidores no Item 3: pagamento esperado e dos piores casos.",
     )
     builder.card(
         "Consumidores",
         "A Estratégia 1 é a melhor em todos os itens. O Preço Mix mais baixo do Ano 5, formado "
-        "pela compra no leilão A-5, compensa os anos intermediários mais caros.",
+        "pela compra no leilão A-5, compensa os anos intermediários mais caros. Para a "
+        "distribuidora, porém, a folga pequena a partir do Ano 4 traz risco de subcontratação.",
         GREEN,
     )
     builder.card(
         "Distribuidora",
-        "A Estratégia 3 tem o menor custo nos Cenários 1 e 2 e o menor custo esperado na "
-        "simulação, e é a indicada se a empresa aceita a variação do PLD, pois depende de vender "
-        "uma sobra bem acima dos 105% da demanda. Se a prioridade for limitar as perdas extremas, "
-        "a indicada é a Estratégia 2, que tem o menor VaR e o menor CVaR.",
+        "A recomendação é a Estratégia 3. Ela tem o menor custo nos Cenários 1 e 2 e o menor custo "
+        "esperado na simulação, resultado que se repetiu em "
+        f"{results.robustness['expected'][_E3]} das {results.robustness_seeds} repetições. Em "
+        "troca, a empresa aceita um risco maior, porque depende de vender ao PLD uma sobra bem "
+        "acima dos 105% da demanda. Se a prioridade for limitar as perdas extremas, a alternativa "
+        "é a Estratégia 2, que tem o menor VaR e o menor CVaR.",
         BLUE,
-    )
-    builder.paragraph(
-        "Nenhuma estratégia é a melhor para os dois lados nos três itens. A Estratégia 1 favorece "
-        "o consumidor pelo Mix menor, mas sua folga pequena a partir do Ano 4 expõe a "
-        "distribuidora à subcontratação."
     )
 
 

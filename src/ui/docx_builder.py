@@ -1,5 +1,6 @@
 """Construção de documentos DOCX no padrão acadêmico (A4, margens e legendas ABNT)."""
 
+import re
 from io import BytesIO
 from pathlib import Path
 from typing import Mapping, Optional, Sequence, Tuple
@@ -31,10 +32,21 @@ _CAPTION_SIZE = Pt(10)
 _TEXT_WIDTH_CM = 16.0
 _HEADING_STYLES = {1: (Pt(14), NAVY), 2: (Pt(12), BLUE)}
 _PAGE_SIZE_CM = (21.0, 29.7)
+_NON_BREAKING_SPACE = "\u00a0"
+_UNIT_GAP = re.compile(
+    r"(?<=R\$) (?=[\d\u2212])"
+    r"|(?<=Estratégia) (?=\d)|(?<=Cenário) (?=\d)|(?<=Ano) (?=\d)"
+    r"|(?<=\d) (?=(?:milhões|milhão|mil|MWm|R\$/MWh)\b)"
+)
 
 
 def _color(value: str) -> RGBColor:
     return RGBColor.from_string(value.lstrip("#"))
+
+
+def keep_units_together(text: str) -> str:
+    """Impede a quebra de linha entre um número e a moeda, a unidade ou o rótulo dele."""
+    return _UNIT_GAP.sub(_NON_BREAKING_SPACE, text)
 
 
 class ReportBuilder:
@@ -101,12 +113,12 @@ class ReportBuilder:
 
     def paragraph(self, text: str) -> None:
         """Parágrafo justificado de corpo de texto."""
-        self._document.add_paragraph(text)
+        self._document.add_paragraph(keep_units_together(text))
 
     def bullets(self, items: Sequence[str]) -> None:
         """Lista com marcadores."""
         for item in items:
-            paragraph = self._document.add_paragraph(item, style="List Bullet")
+            paragraph = self._document.add_paragraph(keep_units_together(item), style="List Bullet")
             paragraph.paragraph_format.first_line_indent = Cm(-0.6)
             paragraph.paragraph_format.left_indent = Cm(1.2)
 
@@ -135,7 +147,7 @@ class ReportBuilder:
         layout.line_spacing = 1.25
         layout.space_before = layout.space_after = Pt(6)
         self._add_run(paragraph, f"{label}: ", 11, NAVY, bold=True)
-        self._add_run(paragraph, text, 11, DARK)
+        self._add_run(paragraph, keep_units_together(text), 11, DARK)
         spacer = self._document.add_paragraph()
         spacer.paragraph_format.line_spacing = Pt(8)
         spacer.paragraph_format.space_after = Pt(0)

@@ -34,7 +34,7 @@ energy-contracting-risk/
 │   ├── ui/                   # Dashboard Streamlit, Bancada de Análise, gráficos e geração do relatório
 │   ├── utils/                # Gravação de CSV e I/O atômico JSON
 │   └── main.py               # Linha de comando: gera tabelas, figuras e relatório
-├── tests/                    # Suíte completa de testes unitários e de integração (64 testes)
+├── tests/                    # Suíte completa de testes unitários e de integração (65 testes)
 ├── streamlit_app.py          # Ponto de entrada para Streamlit Community Cloud
 ├── .flake8                   # Configuração do linter estático e complexidade Sonar
 ├── pyproject.toml            # Configuração unificada do Black, isort e pytest
@@ -63,7 +63,7 @@ Os resultados oficiais são persistidos de forma atômica em `data/db/contractin
 | 2. Cenário 1 | Estratégia 3 | Estratégia 1 |
 | 2. Cenário 2 | Estratégia 3 | Estratégia 1 |
 | 3. Valor esperado | Estratégia 3 | Estratégia 1 |
-| 3. VaR e CVaR de 5% | Estratégia 2 | não se aplica |
+| 3. VaR e CVaR de 5% | Estratégia 2 | Estratégia 1 |
 
 **Custo não repassável nos 100 cenários (R$ milhões, Anos 1 a 5):**
 

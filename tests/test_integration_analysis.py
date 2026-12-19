@@ -9,6 +9,7 @@ from src.pipelines.analysis import AnalysisResults, run_analysis
 from src.pipelines.export import export_tables
 from src.pipelines.monte_carlo import SimulationConfig
 from src.ui.charts import generate_charts
+from src.ui.docx_builder import keep_units_together
 from src.ui.report import build_report
 
 _E1, _E2, _E3 = "Estratégia 1", "Estratégia 2", "Estratégia 3"
@@ -68,3 +69,10 @@ def test_outputs_are_generated(results: AnalysisResults, tmp_path: Path) -> None
     captions = [paragraph.text for paragraph in Document(str(report)).paragraphs]
     assert sum(text.startswith("Tabela ") for text in captions) == 14
     assert sum(text.startswith("Figura ") for text in captions) == len(charts)
+
+
+def test_units_stay_on_the_same_line_as_their_numbers() -> None:
+    text = keep_units_together("A Estratégia 3 gasta R$ 723,2 mil no Ano 1, com 25 MWm.")
+    assert (
+        text == "A Estratégia\u00a03 gasta R$\u00a0723,2\u00a0mil no Ano\u00a01, com 25\u00a0MWm."
+    )

@@ -10,7 +10,7 @@
 * **Escopo Único:** Trabalho *Contratação de Energia de uma Distribuidora* — PGENE585 (PPGEE/UFAM, Prof. Dr. Kenny Vinente).
 * **Prazo de Entrega:** **18/12** · Enviar por e-mail para `kennyvinente@ufam.edu.br` · Título: `PGENE585 - Trabalho da disciplina`.
 * **Status:** Itens 1, 2 e 3 resolvidos. Relatório pronto em `report/Relatorio_PGENE585_Aldair_Azevedo.pdf` e `.docx` (15 páginas).
-* **Quality Gate:** `python scripts/verify_quality.py` aprovado: isort, black, flake8 (0 avisos), regras Sonar e pytest (64/64).
+* **Quality Gate:** `python scripts/verify_quality.py` aprovado: isort, black, flake8 (0 avisos), regras Sonar e pytest (65/65).
 * **Aplicativo:** `streamlit_app.py` (Streamlit + Plotly), no padrão visual do `energy-demand-forecast`: 4 análises, Bancada de Análise e Auditoria. Tema claro e escuro, sem tema fixo em `.streamlit/config.toml`.
 * **JSON oficial:** `data/db/contracting_results.json`, conferido por `python -m src.main --check`, pelo aplicativo e pelos testes.
 * **GitHub:** `https://github.com/AldairAzevedo/energy-contracting-risk.git`, branch `main`. Os PDFs do professor (`docs/*.pdf`) não são versionados.
@@ -23,6 +23,14 @@
 ---
 
 ## 🕒 2. Últimas Atividades Realizadas (Janela Deslizante)
+
+### [Atividade 4] — Revisão Final do Relatório
+* **Data:** 18/12/2026
+* **O que foi feito:**
+  - Os três itens foram conferidos com o enunciado original e com um cálculo independente, sem divergência.
+  - Conclusão com recomendação principal para a distribuidora: Estratégia 3, com a Estratégia 2 como alternativa de menor risco.
+  - Figura 4 com rótulos de VaR e CVaR afastados das linhas, unidades presas aos números e menos espaço em branco.
+* **Arquivos Chave:** `src/ui/{report,charts,docx_builder}.py`, `report/`, `tests/test_integration_analysis.py`.
 
 ### [Atividade 3] — Alinhamento Completo ao Padrão do `energy-demand-forecast`
 * **Data:** 18/12/2026
@@ -60,6 +68,6 @@
 ---
 
 ## 🎯 3. Próximos Passos & Onde Parou
-* **Onde parou:** repositório recriado no GitHub com histórico limpo e aplicativo publicado.
-* **Próximos passos (usuário):** enviar com `git push` os ajustes do README.
+* **Onde parou:** relatório revisado, gerado de novo e commitado na `main`.
+* **Próximos passos (usuário):** conferir e enviar o relatório ao professor e fazer o `git push`.
 * **Hooks:** usam o `python` ativo. No Windows, o Python do sistema não tem as dependências; faça o push pelo Dev Container ou com a `.venv` ativada.

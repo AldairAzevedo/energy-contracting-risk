@@ -83,7 +83,7 @@ As fórmulas e as decisões de interpretação estão em [`docs/METODOLOGIA.md`]
 
 ### 3.1. Ambiente Recomendado: Dev Container (Docker)
 
-O repositório inclui [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json) e um `Dockerfile` mínimo: imagem `mcr.microsoft.com/devcontainers/python:1-3.12-bookworm` (Debian 12 + **Python 3.12**), extensões Python/Pylance/SonarLint e instalação automática do `requirements.txt` na criação do contêiner. A porta **8501** (Streamlit) é encaminhada para o host e o contêiner recebe o nome fixo **`energy-contracting-risk`** (`runArgs`).
+O repositório inclui [`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json): imagem `mcr.microsoft.com/devcontainers/python:1-3.12-bookworm` (Debian 12 + **Python 3.12**), extensões Python/Pylance/SonarLint e instalação automática do `requirements.txt` na criação do contêiner. A porta **8501** (Streamlit) é encaminhada para o host e o contêiner recebe o nome fixo **`energy-contracting-risk`** (`runArgs`).
 
 ```bash
 # VS Code: Ctrl+Shift+P -> "Dev Containers: Reopen in Container"
@@ -91,13 +91,7 @@ O repositório inclui [`.devcontainer/devcontainer.json`](.devcontainer/devconta
 devcontainer up --workspace-folder .
 ```
 
-O estado do VS Code no contêiner (histórico local e armazenamento das extensões) fica no volume **`vscode-state-energy-contracting-risk`**, que sobrevive ao rebuild. A extensão Dev Containers também cria, por padrão, um volume próprio com sufixo aleatório (`vscode-state-energy-contracting-risk-<hash>`), e esse nome não é configurável. Para ficar só com o volume de nome fixo, adicione ao `settings.json` **do usuário** no VS Code, antes do rebuild:
-
-```json
-"dev.containers.stateVolume.enabled": false
-```
-
-O Streamlit **não** sobe automaticamente; execute-o quando precisar (seção 4.1). Após alterar o `requirements.txt` ou a pasta `.devcontainer/`, use **Dev Containers: Rebuild Container**.
+O Streamlit **não** sobe automaticamente; execute-o quando precisar (seção 4.1). Após alterar o `requirements.txt` ou o `devcontainer.json`, use **Dev Containers: Rebuild Container**.
 
 ### 3.2. Instalação Manual
 

@@ -24,6 +24,12 @@
 
 ## 🕒 2. Últimas Atividades Realizadas (Janela Deslizante)
 
+### [Atividade 6] — Nome Fixo do Volume do Dev Container
+* **Data:** 19/12/2026
+* **O que foi feito:** Volume `vscode-state-energy-contracting-risk` declarado em `mounts` (montado em `~/.vscode-server/data/User`) e `Dockerfile` mínimo que cria a pasta com dono `vscode`. Mesmo padrão nos dois projetos da disciplina; criação do contêiner testada com a CLI `devcontainer`.
+* **Atenção:** o volume com sufixo aleatório é criado pela extensão Dev Containers e só deixa de existir com `"dev.containers.stateVolume.enabled": false` no `settings.json` do usuário, antes do rebuild.
+* **Arquivos Chave:** `.devcontainer/{devcontainer.json,Dockerfile}`, `README.md`.
+
 ### [Atividade 5] — Apresentação em Slides
 * **Data:** 18/12/2026
 * **O que foi feito:**
@@ -57,18 +63,12 @@
   - `rules/` passou a descrever o escopo deste trabalho.
 * **Arquivos Chave:** `streamlit_app.py`, `src/ui/*`, `tests/test_app.py`, `rules/*`.
 
-### [Atividade 1] — Motor de Cálculo, Itens 1 a 3 e Relatório Final
-* **Data:** 18/12/2026
-* **O que foi feito:**
-  - Motor em `src/core/` (carteira, limites de repasse, contabilização, risco) validado contra o exemplo resolvido do professor.
-  - Itens 1 e 2 e Monte Carlo (100 cenários, semente 585) em `src/pipelines/`, com CSV e PNG em `results/`.
-  - Relatório DOCX e PDF com a identidade visual do trabalho anterior (`energy-demand-forecast`), sem teoria e sem código.
-  - Scripts de qualidade trazidos do trabalho anterior e decisões registradas em `docs/METODOLOGIA.md`.
-* **Arquivos Chave:** `src/main.py`, `src/core/*`, `src/pipelines/*`, `src/ui/*`, `tests/*`, `docs/METODOLOGIA.md`.
+* *(Compactada)* [Atividade 1] — 18/12/2026: Motor de cálculo, itens 1 a 3 e relatório final (`src/core/*`, `src/pipelines/*`, `docs/METODOLOGIA.md`).
 
 ---
 
 ## 🎯 3. Próximos Passos & Onde Parou
 * **Onde parou:** apresentação em slides criada, disponível no aplicativo e commitada na `main`.
-* **Próximos passos (usuário):** conferir e enviar o relatório ao professor e fazer o `git push`.
+* **Próximos passos (usuário):** conferir e enviar o relatório ao professor.
+* **Dev Container:** volume com nome fixo configurado; falta o usuário desativar o volume automático da extensão, fazer o rebuild e apagar o volume antigo.
 * **Hooks:** usam o `python` ativo. No Windows, o Python do sistema não tem as dependências; faça o push pelo Dev Container ou com a `.venv` ativada.

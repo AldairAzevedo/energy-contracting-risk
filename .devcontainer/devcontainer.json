@@ -1,9 +1,14 @@
 {
   "name": "energy-contracting-risk (Python 3.12)",
-  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "runArgs": [
     "--name",
     "energy-contracting-risk"
+  ],
+  "mounts": [
+    "source=vscode-state-energy-contracting-risk,target=/home/vscode/.vscode-server/data/User,type=volume"
   ],
   "customizations": {
     "vscode": {

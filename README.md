@@ -10,13 +10,6 @@
 
 Aplicação acadêmica monolítica desenvolvida para a disciplina **PGENE585 – Transição Energética Sustentável e Mercados de Energia** (PPGEE / UFAM), com foco exclusivo no trabalho **Contratação de Energia de uma Distribuidora**. Compara **3 estratégias** de compra nos leilões regulados (**A-0**, **A-1**, **A-3** e **A-5**) por **Preço Mix**, **custos não repassáveis** e **pagamento dos consumidores**, com simulação de **Monte Carlo**, **VaR** e **CVaR (5%)**.
 
-**Aplicação online:** [energy-contracting-risk-ufam.streamlit.app](https://energy-contracting-risk-ufam.streamlit.app/)
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/app_escuro.png">
-  <img alt="Aplicativo na análise de Monte Carlo, com indicadores e curvas de custo das três estratégias" src="docs/assets/app_claro.png" width="100%">
-</picture>
-
 ---
 
 ## 1. Visão Geral da Arquitetura
@@ -30,7 +23,7 @@ energy-contracting-risk/
 ├── .streamlit/               # Configuração do servidor Streamlit
 ├── data/
 │   └── db/                   # Persistência JSON (contracting_results)
-├── docs/                     # Enunciado transcrito, metodologia e imagens do README
+├── docs/                     # Enunciado transcrito e metodologia
 ├── report/                   # Relatório final (DOCX e PDF) e brasão da UFAM
 ├── results/                  # Tabelas (CSV) e figuras renderizadas em 300 DPI
 ├── rules/                    # Diretrizes obrigatórias de governança para IAs (SOLID, Clean Code, Git)

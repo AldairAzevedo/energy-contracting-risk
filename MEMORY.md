@@ -27,7 +27,7 @@
 ### [Atividade 3] — Alinhamento Completo ao Padrão do `energy-demand-forecast`
 * **Data:** 18/12/2026
 * **O que foi feito:**
-  - README refeito com as mesmas 7 seções, badges e diagrama dos hooks, mais captura do aplicativo com variante clara e escura.
+  - README refeito com as mesmas 7 seções, badges e diagrama dos hooks, sem captura de tela, como no trabalho anterior.
   - Aplicativo refeito com os componentes do trabalho anterior (barra de análises, cartões, legenda, terminal, downloads, bancada e auditoria).
   - `pyproject.toml`, `.flake8`, `.streamlit/`, `.gitignore`, `CLAUDE.md` e `tests/` no mesmo formato.
 * **Diferença mantida:** não há `presentation/`. A entrega deste trabalho é o relatório em `report/`.
@@ -60,6 +60,6 @@
 ---
 
 ## 🎯 3. Próximos Passos & Onde Parou
-* **Onde parou:** histórico do git reiniciado a pedido do usuário, com um único commit na `main` e sem remoto configurado. O repositório do GitHub será recriado por ele.
-* **Próximos passos (usuário):** criar o novo repositório, informar o endereço e fazer o `git push`. Conferir se o aplicativo do Streamlit continua ligado a ele.
+* **Onde parou:** repositório recriado no GitHub com histórico limpo e aplicativo publicado.
+* **Próximos passos (usuário):** enviar com `git push` os ajustes do README.
 * **Hooks:** usam o `python` ativo. No Windows, o Python do sistema não tem as dependências; faça o push pelo Dev Container ou com a `.venv` ativada.

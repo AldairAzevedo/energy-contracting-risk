@@ -1,0 +1,19 @@
+﻿Estratégia;Ano;Volume contratado (MWm);Preço Mix (R$/MWh)
+Estratégia 1;0;100,00;102,00
+Estratégia 1;1;106,00;110,26
+Estratégia 1;2;116,00;100,03
+Estratégia 1;3;115,00;104,63
+Estratégia 1;4;111,12;99,57
+Estratégia 1;5;115,12;86,77
+Estratégia 2;0;101,00;102,11
+Estratégia 2;1;107,00;110,21
+Estratégia 2;2;118,00;100,00
+Estratégia 2;3;119,00;104,04
+Estratégia 2;4;121,00;99,36
+Estratégia 2;5;117,00;91,09
+Estratégia 3;0;100,00;102,00
+Estratégia 3;1;102,00;110,39
+Estratégia 3;2;114,00;99,59
+Estratégia 3;3;127,00;103,23
+Estratégia 3;4;126,00;98,65
+Estratégia 3;5;126,00;91,25

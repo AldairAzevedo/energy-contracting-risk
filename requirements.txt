@@ -1,0 +1,19 @@
+# Computação Numérica
+numpy>=1.26.0
+pandas>=2.0.0
+
+# Visualização e Dashboard Web
+matplotlib>=3.8.0
+plotly>=5.18.0
+streamlit>=1.50.0
+
+# Geração do Relatório (o PDF usa o Microsoft Word, só no Windows)
+python-docx>=1.1.0
+pymupdf>=1.24.0
+pywin32>=306; sys_platform == "win32"
+
+# Qualidade de Código, Linting e Testes
+pytest>=7.4.0
+flake8>=6.1.0
+black>=23.0.0
+isort>=5.12.0

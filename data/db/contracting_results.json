@@ -1,0 +1,155 @@
+{
+  "titulo": "Contratação de Energia de uma Distribuidora",
+  "simulacao": {
+    "scenario_count": 100,
+    "horizon": 5,
+    "seed": 585,
+    "spot_mean": 100.0,
+    "spot_std": 33.0,
+    "demand_growth": 1.028,
+    "noise_limit": 1.5,
+    "tail_probability": 0.05
+  },
+  "item1_preco_mix": {
+    "Estratégia 1": {
+      "volumes_mwm": [
+        100.0,
+        106.0,
+        116.0,
+        115.0,
+        111.12,
+        115.12
+      ],
+      "precos_rs_mwh": [
+        102.0,
+        110.2642,
+        100.0259,
+        104.6348,
+        99.5724,
+        86.7745
+      ],
+      "media_simples": 100.5453,
+      "media_ponderada": 100.3829
+    },
+    "Estratégia 2": {
+      "volumes_mwm": [
+        101.0,
+        107.0,
+        118.0,
+        119.0,
+        121.0,
+        117.0
+      ],
+      "precos_rs_mwh": [
+        102.1089,
+        110.2056,
+        100.0,
+        104.042,
+        99.3554,
+        91.0855
+      ],
+      "media_simples": 101.1329,
+      "media_ponderada": 100.9736
+    },
+    "Estratégia 3": {
+      "volumes_mwm": [
+        100.0,
+        102.0,
+        114.0,
+        127.0,
+        126.0,
+        126.0
+      ],
+      "precos_rs_mwh": [
+        102.0,
+        110.3922,
+        99.5877,
+        103.2283,
+        98.6508,
+        91.254
+      ],
+      "media_simples": 100.8522,
+      "media_ponderada": 100.505
+    }
+  },
+  "item2_cenarios": {
+    "Cenário 1": {
+      "Estratégia 1": {
+        "sobrecontratacao": 120233.8316,
+        "subcontratacao": 517260.48,
+        "nao_repasse_contratual": 764923.2,
+        "custo_nao_repassavel": 1402417.5116,
+        "pagamento_consumidores": 564887163.1564
+      },
+      "Estratégia 2": {
+        "sobrecontratacao": 55549.7231,
+        "subcontratacao": 0.0,
+        "nao_repasse_contratual": 2193153.6,
+        "custo_nao_repassavel": 2248703.3231,
+        "pagamento_consumidores": 566538468.9769
+      },
+      "Estratégia 3": {
+        "sobrecontratacao": -401103.6216,
+        "subcontratacao": 723183.552,
+        "nao_repasse_contratual": 949233.6,
+        "custo_nao_repassavel": 1271313.5304,
+        "pagamento_consumidores": 565967157.3456
+      }
+    },
+    "Cenário 2": {
+      "Estratégia 1": {
+        "sobrecontratacao": 984674.2324,
+        "subcontratacao": 0.0,
+        "nao_repasse_contratual": 764923.2,
+        "custo_nao_repassavel": 1749597.4324,
+        "pagamento_consumidores": 551720318.9156
+      },
+      "Estratégia 2": {
+        "sobrecontratacao": 462997.4843,
+        "subcontratacao": 0.0,
+        "nao_repasse_contratual": 2193153.6,
+        "custo_nao_repassavel": 2656151.0843,
+        "pagamento_consumidores": 553277827.1197
+      },
+      "Estratégia 3": {
+        "sobrecontratacao": -2133673.5855,
+        "subcontratacao": 0.0,
+        "nao_repasse_contratual": 949233.6,
+        "custo_nao_repassavel": -1184439.9855,
+        "pagamento_consumidores": 553919791.7895
+      }
+    }
+  },
+  "item3_monte_carlo": {
+    "Estratégia 1": {
+      "expected": 2630533.6348,
+      "variance": 8478663734307.496,
+      "std_dev": 2911814.5089,
+      "value_at_risk": 7968604.3821,
+      "conditional_value_at_risk": 10112783.3866,
+      "minimum": -1977197.8556,
+      "maximum": 11194257.6627,
+      "pagamento_esperado_consumidores": 475245203.4029
+    },
+    "Estratégia 2": {
+      "expected": 2582910.8085,
+      "variance": 7116254620929.115,
+      "std_dev": 2667630.9004,
+      "value_at_risk": 6749471.4139,
+      "conditional_value_at_risk": 8819988.4878,
+      "minimum": -2863648.6853,
+      "maximum": 11596789.0389,
+      "pagamento_esperado_consumidores": 477528240.3819
+    },
+    "Estratégia 3": {
+      "expected": 1735765.9164,
+      "variance": 21871133391358.984,
+      "std_dev": 4676658.3573,
+      "value_at_risk": 10458717.0105,
+      "conditional_value_at_risk": 11509976.4709,
+      "minimum": -8012095.6032,
+      "maximum": 12795038.5205,
+      "pagamento_esperado_consumidores": 476014638.1572
+    }
+  }
+}

@@ -1,0 +1,19 @@
+#!/bin/sh
+# Git Pre-Commit Hook: Garante 100% de conformidade com SonarQube, Lint, Formatação e Testes.
+
+echo "🔍 [Pre-Commit Hook] Iniciando validação de qualidade pré-commit..."
+export PYTHONUTF8=1
+export PYTHONIOENCODING=utf-8
+
+python -X utf8 scripts/verify_quality.py
+RESULT=$?
+
+if [ $RESULT -ne 0 ]; then
+    echo "\n❌ [Pre-Commit Hook] COMMIT BLOQUEADO! Falha nos critérios de qualidade ou warnings detectados."
+    echo "💡 O repositório exige código pleno: zero erros e zero warnings."
+    echo "💡 Dica: execute 'python scripts/format_code.py' para formatar o código automaticamente.\n"
+    exit 1
+fi
+
+echo "✅ [Pre-Commit Hook] Qualidade 100% validada! Commit autorizado.\n"
+exit 0

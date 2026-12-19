@@ -70,5 +70,5 @@
 ## 🎯 3. Próximos Passos & Onde Parou
 * **Onde parou:** apresentação em slides criada, disponível no aplicativo e commitada na `main`.
 * **Próximos passos (usuário):** conferir e enviar o relatório ao professor.
-* **Dev Container:** volume com nome fixo configurado; falta o usuário desativar o volume automático da extensão, fazer o rebuild e apagar o volume antigo.
+* **Dev Container:** volume com nome fixo configurado, volume automático da extensão desativado no VS Code do usuário, contêiner reconstruído e volume antigo removido (19/12/2026).
 * **Hooks:** usam o `python` ativo. No Windows, o Python do sistema não tem as dependências; faça o push pelo Dev Container ou com a `.venv` ativada.

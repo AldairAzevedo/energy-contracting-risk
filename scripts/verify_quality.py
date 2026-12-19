@@ -64,7 +64,7 @@ def run_step(step_name: str, cmd: list) -> bool:
 
 def main() -> None:
     """Orquestra a validação rigorosa de qualidade pré-commit e pré-push."""
-    targets = ["src", "tests", "scripts", "streamlit_app.py"]
+    targets = ["src", "tests", "presentation", "scripts", "streamlit_app.py"]
     py_exec = sys.executable
 
     steps = [

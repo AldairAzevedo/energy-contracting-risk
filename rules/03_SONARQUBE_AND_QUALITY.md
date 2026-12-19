@@ -60,7 +60,7 @@ Antes de considerar qualquer alteração concluída, a IA deve rodar:
 
 1. **Linter Estático (Flake8):**
    ```bash
-   python -m flake8 src/ tests/ scripts/ streamlit_app.py
+   python -m flake8 src/ tests/ presentation/ scripts/ streamlit_app.py
    ```
    *Exigência: 0 erros e 0 alertas.*
 

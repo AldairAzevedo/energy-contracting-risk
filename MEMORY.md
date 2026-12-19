@@ -9,8 +9,8 @@
 ## 📌 1. Estado Atual do Sistema
 * **Escopo Único:** Trabalho *Contratação de Energia de uma Distribuidora* — PGENE585 (PPGEE/UFAM, Prof. Dr. Kenny Vinente).
 * **Prazo de Entrega:** **18/12** · Enviar por e-mail para `kennyvinente@ufam.edu.br` · Título: `PGENE585 - Trabalho da disciplina`.
-* **Status:** Itens 1, 2 e 3 resolvidos. Relatório pronto em `report/Relatorio_PGENE585_Aldair_Azevedo.pdf` e `.docx` (15 páginas).
-* **Quality Gate:** `python scripts/verify_quality.py` aprovado: isort, black, flake8 (0 avisos), regras Sonar e pytest (65/65).
+* **Status:** Itens 1, 2 e 3 resolvidos. Relatório pronto em `report/Relatorio_PGENE585_Aldair_Azevedo.pdf` e `.docx` (14 páginas).
+* **Quality Gate:** `python scripts/verify_quality.py` aprovado: isort, black, flake8 (0 avisos), regras Sonar e pytest (68/68).
 * **Aplicativo:** `streamlit_app.py` (Streamlit + Plotly), no padrão visual do `energy-demand-forecast`: 4 análises, Bancada de Análise e Auditoria. Tema claro e escuro, sem tema fixo em `.streamlit/config.toml`.
 * **JSON oficial:** `data/db/contracting_results.json`, conferido por `python -m src.main --check`, pelo aplicativo e pelos testes.
 * **GitHub:** `https://github.com/AldairAzevedo/energy-contracting-risk.git`, branch `main`. Os PDFs do professor (`docs/*.pdf`) não são versionados.
@@ -23,6 +23,15 @@
 ---
 
 ## 🕒 2. Últimas Atividades Realizadas (Janela Deslizante)
+
+### [Atividade 5] — Apresentação em Slides
+* **Data:** 18/12/2026
+* **O que foi feito:**
+  - `presentation/gerar_slides.py` gera 18 slides em PPTX e PDF no padrão do `energy-demand-forecast`, com os números lidos do cálculo.
+  - Downloads dos slides (PDF e PPTX) na Central de Downloads do aplicativo.
+  - `presentation/` incluída no formatador, no linter e no Quality Gate.
+* **Ao mudar resultados:** rodar de novo `python presentation/gerar_slides.py` (o teste compara o PPTX gravado com um novo cálculo).
+* **Arquivos Chave:** `presentation/`, `src/ui/{app,charts}.py`, `tests/test_presentation.py`.
 
 ### [Atividade 4] — Revisão Final do Relatório
 * **Data:** 18/12/2026
@@ -38,7 +47,6 @@
   - README refeito com as mesmas 7 seções, badges e diagrama dos hooks, sem captura de tela, como no trabalho anterior.
   - Aplicativo refeito com os componentes do trabalho anterior (barra de análises, cartões, legenda, terminal, downloads, bancada e auditoria).
   - `pyproject.toml`, `.flake8`, `.streamlit/`, `.gitignore`, `CLAUDE.md` e `tests/` no mesmo formato.
-* **Diferença mantida:** não há `presentation/`. A entrega deste trabalho é o relatório em `report/`.
 * **Arquivos Chave:** `README.md`, `src/ui/{app,views,workbench,components,interactive_charts}.py`, `src/pipelines/audit.py`, `tests/test_{app,audit}.py`.
 
 ### [Atividade 2] — Padronização do Repositório e Aplicativo Streamlit
@@ -58,16 +66,9 @@
   - Scripts de qualidade trazidos do trabalho anterior e decisões registradas em `docs/METODOLOGIA.md`.
 * **Arquivos Chave:** `src/main.py`, `src/core/*`, `src/pipelines/*`, `src/ui/*`, `tests/*`, `docs/METODOLOGIA.md`.
 
-### [Atividade 0] — Inicialização do Repositório & Padronização de IA
-* **Data:** 18/12/2026
-* **O que foi feito:**
-  - Criada a estrutura inicial `energy-contracting-risk/` com governança completa (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `MEMORY.md`, `README.md`, `rules/` e `.gitignore`).
-  - Transcritas integralmente em `docs/ENUNCIADO_TRABALHO.md` todas as tabelas (1 a 8), regras contratuais (A-0, A-1, A-3, A-5, VR = 100 R$/MWh, 100%–105%, subcontratação, não repasse) e parâmetros estocásticos (100 cenários, VaR/CVaR 5%).
-* **Arquivos Chave:** `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `MEMORY.md`, `README.md`, `docs/ENUNCIADO_TRABALHO.md`.
-
 ---
 
 ## 🎯 3. Próximos Passos & Onde Parou
-* **Onde parou:** relatório revisado, gerado de novo e commitado na `main`.
+* **Onde parou:** apresentação em slides criada, disponível no aplicativo e commitada na `main`.
 * **Próximos passos (usuário):** conferir e enviar o relatório ao professor e fazer o `git push`.
 * **Hooks:** usam o `python` ativo. No Windows, o Python do sistema não tem as dependências; faça o push pelo Dev Container ou com a `.venv` ativada.

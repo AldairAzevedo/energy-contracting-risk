@@ -7,7 +7,7 @@ import sys
 
 def main() -> None:
     """Aplica formatação padronizada em todos os arquivos Python do projeto com suporte a UTF-8."""
-    targets = ["src", "tests", "scripts", "streamlit_app.py"]
+    targets = ["src", "tests", "presentation", "scripts", "streamlit_app.py"]
 
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"

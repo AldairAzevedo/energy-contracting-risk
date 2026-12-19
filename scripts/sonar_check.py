@@ -183,7 +183,7 @@ def check_paths(targets: List[str]) -> List[str]:
 
 
 def main() -> None:
-    targets = sys.argv[1:] or ["src", "tests", "scripts"]
+    targets = sys.argv[1:] or ["src", "tests", "presentation", "scripts"]
     issues = check_paths(targets)
     if issues:
         for item in issues:

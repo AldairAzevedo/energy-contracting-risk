@@ -31,6 +31,11 @@ def tail_size(sample_size: int, tail_probability: float) -> int:
     return size
 
 
+def tail_mean(costs: np.ndarray, component: np.ndarray, tail: int) -> float:
+    """Média de uma parcela do custo nos cenários de maior custo total."""
+    return float(component[np.argsort(costs)[-tail:]].mean())
+
+
 def summarize_risk(costs: np.ndarray, tail_probability: float) -> RiskSummary:
     """Resume a amostra: o VaR é o maior custo fora da cauda e o CVaR é a média da cauda."""
     ordered = np.sort(costs)

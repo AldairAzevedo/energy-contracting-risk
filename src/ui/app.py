@@ -29,19 +29,40 @@ from src.utils.json_io import read_json
 
 _ROOT = Path(__file__).resolve().parents[2]
 _REPORT_NAME = "Relatorio_PGENE585_Aldair_Azevedo"
+_SLIDES_NAME = "Apresentacao_PGENE585_Aldair_Azevedo"
+_SLIDES_PATH = "presentation/slides_apresentacao"
 _MAIN_PAGE = "Contratação e Risco (PGENE585)"
 _AUDIT_PAGE = "Auditoria Técnica (JSON)"
 _LOGGED_KEY = "logged_config"
 _WORD_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+_SLIDES_MIME = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+_PDF_MIME = "application/pdf"
 _CSV_MIME = "text/csv"
 _DOWNLOADS = (
-    ("📄 Relatório Final (PDF)", f"report/{_REPORT_NAME}.pdf", "application/pdf"),
-    ("📝 Relatório Editável (DOCX)", f"report/{_REPORT_NAME}.docx", _WORD_MIME),
-    ("💲 Item 1: Preço Mix (CSV)", "results/item1_preco_mix.csv", _CSV_MIME),
-    ("🏢 Item 2: Cenários (CSV)", "results/item2_cenarios.csv", _CSV_MIME),
-    ("🎲 Item 3: Risco (CSV)", "results/item3_estatisticas_risco.csv", _CSV_MIME),
-    ("📋 Auditoria (JSON)", RESULTS_PATH.as_posix(), "application/json"),
-    ("📖 Metodologia (MD)", "docs/METODOLOGIA.md", "text/markdown"),
+    ("📄 Relatório Final (PDF)", f"report/{_REPORT_NAME}.pdf", f"{_REPORT_NAME}.pdf", _PDF_MIME),
+    (
+        "📝 Relatório Editável (DOCX)",
+        f"report/{_REPORT_NAME}.docx",
+        f"{_REPORT_NAME}.docx",
+        _WORD_MIME,
+    ),
+    (
+        "📊 Slides da Apresentação (PDF)",
+        f"{_SLIDES_PATH}.pdf",
+        f"{_SLIDES_NAME}.pdf",
+        _PDF_MIME,
+    ),
+    ("📑 Slides Editáveis (PPTX)", f"{_SLIDES_PATH}.pptx", f"{_SLIDES_NAME}.pptx", _SLIDES_MIME),
+    ("💲 Item 1: Preço Mix (CSV)", "results/item1_preco_mix.csv", "item1_preco_mix.csv", _CSV_MIME),
+    ("🏢 Item 2: Cenários (CSV)", "results/item2_cenarios.csv", "item2_cenarios.csv", _CSV_MIME),
+    (
+        "🎲 Item 3: Risco (CSV)",
+        "results/item3_estatisticas_risco.csv",
+        "item3_estatisticas_risco.csv",
+        _CSV_MIME,
+    ),
+    ("📋 Auditoria (JSON)", RESULTS_PATH.as_posix(), RESULTS_PATH.name, "application/json"),
+    ("📖 Metodologia (MD)", "docs/METODOLOGIA.md", "METODOLOGIA.md", "text/markdown"),
 )
 
 
@@ -68,20 +89,20 @@ def _render_downloads() -> None:
     """Central de Downloads sob demanda, para evitar tráfego extra em cada clique."""
     st.markdown("---")
     st.markdown("**📥 Central de Downloads:**")
-    with st.expander("📦 Baixar Relatório e Dados", expanded=False):
+    with st.expander("📦 Baixar Relatório, Apresentação e Dados", expanded=False):
         ready = st.toggle(
             "🔓 Preparar arquivos para download",
             key="sidebar_load_downloads",
-            help="Carrega os arquivos (PDF, DOCX, CSV, JSON e MD) apenas quando necessário.",
+            help="Carrega os arquivos (PDF, DOCX, PPTX, CSV, JSON e MD) apenas quando necessário.",
         )
         if not ready:
-            st.caption("Ative acima para liberar os downloads (PDF, DOCX, CSV, JSON e MD).")
+            st.caption("Ative acima para liberar os downloads (PDF, DOCX, PPTX, CSV, JSON e MD).")
             return
-        for label, relative_path, mime in _DOWNLOADS:
+        for label, relative_path, name, mime in _DOWNLOADS:
             path = _ROOT / relative_path
             if path.exists():
                 st.download_button(
-                    label, path.read_bytes(), file_name=path.name, mime=mime, width="stretch"
+                    label, path.read_bytes(), file_name=name, mime=mime, width="stretch"
                 )
 
 

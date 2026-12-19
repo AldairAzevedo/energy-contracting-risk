@@ -3,10 +3,8 @@
 from pathlib import Path
 from typing import Callable, List, Mapping, Sequence
 
-import numpy as np
-
 from src.core.case_data import YEARS
-from src.core.risk import tail_size
+from src.core.risk import tail_mean, tail_size
 from src.core.settlement import YearSettlement
 from src.pipelines.analysis import AnalysisResults
 from src.pipelines.deterministic import PeriodSettlement
@@ -397,11 +395,6 @@ def _risk_rows(risks: Sequence[StrategyRisk]) -> List[List[str]]:
     ]
 
 
-def _tail_mean(risk: StrategyRisk, component: np.ndarray, tail: int) -> float:
-    worst = np.argsort(risk.distributor_costs)[-tail:]
-    return float(component[worst].mean())
-
-
 def _risk_origin(builder: ReportBuilder, results: AnalysisResults) -> None:
     tail = tail_size(results.config.scenario_count, results.config.tail_probability)
     builder.heading("4.2 Origem dos custos", level=2)
@@ -421,7 +414,8 @@ def _risk_origin(builder: ReportBuilder, results: AnalysisResults) -> None:
         row = [label]
         for risk in results.risk.values():
             values = getattr(risk, attribute)
-            row += [millions(float(values.mean())), millions(_tail_mean(risk, values, tail))]
+            worst = tail_mean(risk.distributor_costs, values, tail)
+            row += [millions(float(values.mean())), millions(worst)]
         rows.append(row)
     builder.table(
         "Composição do custo médio e do custo nos cinco piores cenários (R$ milhões)",

@@ -24,6 +24,7 @@ energy-contracting-risk/
 ├── data/
 │   └── db/                   # Persistência JSON (contracting_results)
 ├── docs/                     # Enunciado transcrito e metodologia
+├── presentation/             # Apresentação em slides (PPTX e PDF)
 ├── report/                   # Relatório final (DOCX e PDF) e brasão da UFAM
 ├── results/                  # Tabelas (CSV) e figuras renderizadas em 300 DPI
 ├── rules/                    # Diretrizes obrigatórias de governança para IAs (SOLID, Clean Code, Git)
@@ -34,7 +35,7 @@ energy-contracting-risk/
 │   ├── ui/                   # Dashboard Streamlit, Bancada de Análise, gráficos e geração do relatório
 │   ├── utils/                # Gravação de CSV e I/O atômico JSON
 │   └── main.py               # Linha de comando: gera tabelas, figuras e relatório
-├── tests/                    # Suíte completa de testes unitários e de integração (65 testes)
+├── tests/                    # Suíte completa de testes unitários e de integração (68 testes)
 ├── streamlit_app.py          # Ponto de entrada para Streamlit Community Cloud
 ├── .flake8                   # Configuração do linter estático e complexidade Sonar
 ├── pyproject.toml            # Configuração unificada do Black, isort e pytest
@@ -126,6 +127,9 @@ python -m src.main --sem-pdf
 
 # Confere o JSON gravado com um novo cálculo
 python -m src.main --check
+
+# Gera a apresentação em PPTX e PDF (o PDF exige Microsoft PowerPoint no Windows)
+python presentation/gerar_slides.py
 ```
 
 ---
@@ -173,7 +177,7 @@ python -m pytest tests/ -v
 #### 📋 4. Executar Apenas o Linter Estático (Flake8)
 
 ```bash
-python -m flake8 src/ tests/ scripts/ streamlit_app.py
+python -m flake8 src/ tests/ presentation/ scripts/ streamlit_app.py
 ```
 
 ---

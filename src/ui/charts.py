@@ -1,4 +1,4 @@
-"""Gráficos estáticos em alta resolução usados no relatório."""
+"""Gráficos estáticos em alta resolução usados no relatório e na apresentação."""
 
 from pathlib import Path
 from typing import Callable, Dict, Mapping, Tuple
@@ -11,7 +11,7 @@ from matplotlib.figure import Figure
 from matplotlib.ticker import FuncFormatter
 
 from src.core.case_data import COVERAGE_LIMIT, YEARS
-from src.core.risk import tail_size
+from src.core.risk import tail_mean, tail_size
 from src.pipelines.analysis import AnalysisResults
 from src.ui.formatting import MILLION, number
 from src.ui.theme import BORDER, DARK, MUTED, NAVY, STRATEGY_COLORS, STRATEGY_MARKERS
@@ -24,6 +24,8 @@ _INK_SECONDARY = MUTED
 _GRID = "#E2E8F0"
 _BAND = BORDER
 _YEAR_LABEL = "Ano"
+_COST_LABEL = "Custo não repassável (R$ milhões)"
+_COST_PARTS = ("Sobrecontratação", "Subcontratação", "Não repasse\ncontratual")
 
 _STYLE = {
     "font.family": "sans-serif",
@@ -118,7 +120,7 @@ def plot_distributor_costs(results: AnalysisResults, path: Path) -> Path:
         axes.set_xlabel(_YEAR_LABEL)
         axes.set_xticks(YEARS)
         axes.yaxis.set_major_formatter(_axis_number(1))
-    panels[0].set_ylabel("Custo não repassável (R$ milhões)")
+    panels[0].set_ylabel(_COST_LABEL)
     _shared_legend(figure, panels[0], columns=3)
     return _save(figure, path)
 
@@ -179,10 +181,47 @@ def plot_ordered_comparison(results: AnalysisResults, path: Path) -> Path:
         )
     axes.axhline(0, color=_INK_SECONDARY, linewidth=0.8)
     axes.set_xlabel("Posição do cenário na ordem crescente de custo")
-    axes.set_ylabel("Custo não repassável (R$ milhões)")
+    axes.set_ylabel(_COST_LABEL)
     axes.yaxis.set_major_formatter(_axis_number(0))
     axes.legend(loc="upper left")
     return _save(figure, path)
+
+
+def plot_cost_origin(results: AnalysisResults, path: Path) -> Path:
+    """Parcelas do custo na média dos cenários e na média dos piores cenários."""
+    figure, panels = plt.subplots(2, 1, figsize=(6.6, 4.4), sharex=True)
+    tail = tail_size(results.config.scenario_count, results.config.tail_probability)
+    parts = ("overcontracting", "undercontracting", "contractual")
+    width = 0.26
+    for index, (color, (name, risk)) in enumerate(zip(STRATEGY_COLORS, results.risk.items())):
+        values = [getattr(risk, part) / MILLION for part in parts]
+        positions = np.arange(len(parts)) + (index - 1) * width
+        levels = (
+            [float(value.mean()) for value in values],
+            [tail_mean(risk.distributor_costs, value, tail) for value in values],
+        )
+        for axes, heights in zip(panels, levels):
+            bars = axes.bar(positions, heights, width=width * 0.9, color=color, label=name)
+            axes.bar_label(bars, [number(height) for height in heights], padding=2, fontsize=8.5)
+    titles = ("Média dos cenários", f"Média dos {tail} piores cenários")
+    for axes, title in zip(panels, titles):
+        axes.axhline(0, color=_INK_SECONDARY, linewidth=0.8)
+        axes.margins(y=0.18)
+        axes.set_title(title, fontsize=10, loc="left")
+        axes.set_ylabel("R$ milhões")
+        axes.yaxis.set_major_formatter(_axis_number(1))
+    panels[-1].set_xticks(range(len(parts)), _COST_PARTS)
+    figure.tight_layout()
+    _shared_legend(figure, panels[0], columns=3)
+    return _save(figure, path)
+
+
+def generate_slide_charts(results: AnalysisResults, directory: Path) -> Mapping[str, Path]:
+    """Gera os gráficos do relatório e o diagnóstico de custos usado só na apresentação."""
+    charts = dict(generate_charts(results, directory))
+    with plt.rc_context(_STYLE):
+        charts["origin"] = plot_cost_origin(results, directory / "diagnostico_custos.png")
+    return charts
 
 
 def generate_charts(results: AnalysisResults, directory: Path) -> Mapping[str, Path]:

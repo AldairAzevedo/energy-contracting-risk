@@ -23,6 +23,6 @@
 
 ## 🛠️ Comandos Rápidos:
 * Testes: `python -m pytest tests/ -v`
-* Linter: `python -m flake8 src/ tests/ scripts/ streamlit_app.py`
+* Linter: `python -m flake8 src/ tests/ presentation/ scripts/ streamlit_app.py`
 * Quality Gate: `python scripts/verify_quality.py`
 * Aplicativo: `python -m streamlit run streamlit_app.py`
